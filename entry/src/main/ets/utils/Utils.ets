@@ -1,4 +1,4 @@
-import { IHoroscope } from '../model/Horoscope';
+import { IHoroscope, Horoscope } from '../model/Horoscope';
 import { HoroscopeViewModel } from '../viewmodel/HoroscopeViewModel';
 import { common } from '@kit.AbilityKit';
 import { notificationManager } from '@kit.NotificationKit';
@@ -13,43 +13,41 @@ const months: Array<string> = [
   'August', 'September', 'October', 'November', 'December'
 ];
 
-interface SignMapping {
-  sign: string;
-  startMonth: number;
-  startDay: number;
-}
-
 export default async function calculateHoroscope(selectedDay: number, selectedMonth: string): Promise<IHoroscope> {
   const viewModel: HoroscopeViewModel = new HoroscopeViewModel()
   const horoscopeList: IHoroscope[] = await viewModel.listHoroscopes()
   const monthIndex = months.indexOf(selectedMonth);
 
-  const signData: SignMapping[] = [
-    { sign: 'Capricorn', startMonth: 11, startDay: 22 }, // Dec 22
-    { sign: 'Aquarius', startMonth: 0, startDay: 20 },   // Jan 20
-    { sign: 'Pisces', startMonth: 1, startDay: 19 },    // Feb 19
-    { sign: 'Aries', startMonth: 2, startDay: 21 },     // Mar 21
-    { sign: 'Taurus', startMonth: 3, startDay: 20 },    // Apr 20
-    { sign: 'Gemini', startMonth: 4, startDay: 21 },    // May 21
-    { sign: 'Cancer', startMonth: 5, startDay: 21 },    // Jun 21
-    { sign: 'Leo', startMonth: 6, startDay: 23 },      // Jul 23
-    { sign: 'Virgo', startMonth: 7, startDay: 23 },     // Aug 23
-    { sign: 'Libra', startMonth: 8, startDay: 23 },     // Sep 23
-    { sign: 'Scorpio', startMonth: 9, startDay: 23 },   // Oct 23
-    { sign: 'Sagittarius', startMonth: 10, startDay: 22 } // Nov 22
+  // Using the Horoscope model class to map signs to their start dates
+  const signData: Horoscope[] = [
+    new Horoscope('December', 22, 'Capricorn', '', ''),
+    new Horoscope('January', 20, 'Aquarius', '', ''),
+    new Horoscope('February', 19, 'Pisces', '', ''),
+    new Horoscope('March', 21, 'Aries', '', ''),
+    new Horoscope('April', 20, 'Taurus', '', ''),
+    new Horoscope('May', 21, 'Gemini', '', ''),
+    new Horoscope('June', 21, 'Cancer', '', ''),
+    new Horoscope('July', 23, 'Leo', '', ''),
+    new Horoscope('August', 23, 'Virgo', '', ''),
+    new Horoscope('September', 23, 'Libra', '', ''),
+    new Horoscope('October', 23, 'Scorpio', '', ''),
+    new Horoscope('November', 22, 'Sagittarius', '', '')
   ];
 
   let foundSign = 'Capricorn';
   for (let i = 0; i < signData.length; i++) {
-    const current: SignMapping = signData[i];
+    const current: Horoscope = signData[i];
     const nextIndex: number = (i + 1) % signData.length;
-    const next: SignMapping = signData[nextIndex];
+    const next: Horoscope = signData[nextIndex];
 
-    if (monthIndex === current.startMonth && selectedDay >= current.startDay) {
+    const currentMonthIndex = months.indexOf(current.month);
+    const nextMonthIndex = months.indexOf(next.month);
+
+    if (monthIndex === currentMonthIndex && selectedDay >= current.startDay) {
       foundSign = current.sign;
       break;
     }
-    if (monthIndex === next.startMonth && selectedDay < next.startDay) {
+    if (monthIndex === nextMonthIndex && selectedDay < next.startDay) {
       foundSign = current.sign;
       break;
     }
