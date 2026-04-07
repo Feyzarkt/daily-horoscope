@@ -21,6 +21,7 @@ struct Index {
   }
 
   aboutToAppear(): void {
+    PersistentStorage.persistProp('zodiac', '');
     getPermission(this.getUIContext().getHostContext() as common.UIAbilityContext)
   }
 

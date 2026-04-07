@@ -2,7 +2,7 @@
 
 # DailyHoroscopeApp
 
-Daily Horoscope App is a horoscope application that saves user's horoscope and send daily reminders each morning. Also users can read other horoscope's daily comments with swiper functionality.
+Daily Horoscope App is a horoscope application that saves user's horoscope and send daily reminders each morning. Users can read other horoscopes' daily comments with swiper functionality.
 
 # Preview
 
@@ -16,9 +16,12 @@ Daily Horoscope App is a horoscope application that saves user's horoscope and s
 # Use Cases
 
 - User can select birth date and see her/his own horoscope.
-- By clicking the horoscope the horoscope date is being saved to the storage.
+- By clicking the horoscope the horoscope is being saved to the storage.
 - Swiper page is shown starts with the user's horoscope.
 - By swiping other zodiac's descriptions can be read.
+- **Improved:** Support for Digital Crown rotation to navigate horoscopes.
+- **Improved:** Haptic feedback for interaction confirmations and state changes.
+- **Improved:** Dark theme optimized for AMOLED efficiency.
 - Daily notifications come to the wearable device.
 
 # Technology
@@ -26,7 +29,7 @@ Daily Horoscope App is a horoscope application that saves user's horoscope and s
 ## Stack
 
 - **Languages**: ArkTS, ArkUI
-- **Frameworks**: HarmonyOS SDK 5.0.2(18)
+- **Frameworks**: HarmonyOS SDK 5.1.0(18)
 - **Tools**: DevEco Studio Vers 5.1.0.842
 - **Libraries**: 
 - `@kit.ArkUI`, 
@@ -43,6 +46,13 @@ Daily Horoscope App is a horoscope application that saves user's horoscope and s
 - "ohos.permission.INTERNET",
 - "ohos.permission.VIBRATE",
 - "ohos.permission.PUBLISH_AGENT_REMINDER"
+
+# Improvements Made
+
+- **Design Guidelines Compliance**: Implemented dark theme, 48vp touch targets, and safe area margins for circular screens.
+- **Hardware Integration**: Added support for Digital Crown scrolling in `SwiperPage` and haptic feedback via the Vibrator API.
+- **Logic & Persistence**: Refactored horoscope calculation for better accuracy and used `PersistentStorage` for zodiac sign persistence.
+- **Code Quality**: Centralized haptic utility, simplified ViewModel, and improved page lifecycle handling.
 
 # Directory Structure
 
@@ -68,7 +78,7 @@ entry/src/main/ets/
 # Constraints and Restrictions
 ## Supported Devices
 
-- Huawei Watch 5
+- Huawei Watch 5 and other HarmonyOS Wearables
 
 # LICENSE
 

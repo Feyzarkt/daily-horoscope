@@ -3,30 +3,61 @@ import { HoroscopeViewModel } from '../viewmodel/HoroscopeViewModel';
 import { common } from '@kit.AbilityKit';
 import { notificationManager } from '@kit.NotificationKit';
 import { BusinessError } from '@kit.BasicServicesKit';
+import { vibrator } from '@kit.SensorServiceKit';
 import Logger from './Logger';
 
 const TAG: string = '[PublishOperation]';
 
+const months: Array<string> = [
+  'January', 'February', 'March', 'April', 'May', 'June', 'July',
+  'August', 'September', 'October', 'November', 'December'
+];
+
 export default async function calculateHoroscope(selectedDay: number, selectedMonth: string): Promise<IHoroscope> {
   const viewModel: HoroscopeViewModel = new HoroscopeViewModel()
   const horoscopeList: IHoroscope[] = await viewModel.listHoroscopes()
+  const monthIndex = months.indexOf(selectedMonth);
 
-  for (let i = 0; i < horoscopeList.length - 1; i++) {
-    const current: IHoroscope = horoscopeList[i] as IHoroscope;
-    const next: IHoroscope = horoscopeList[i + 1] as IHoroscope;
+  const signData = [
+    { sign: 'Capricorn', startMonth: 11, startDay: 22 }, // Dec 22
+    { sign: 'Aquarius', startMonth: 0, startDay: 20 },   // Jan 20
+    { sign: 'Pisces', startMonth: 1, startDay: 19 },    // Feb 19
+    { sign: 'Aries', startMonth: 2, startDay: 21 },     // Mar 21
+    { sign: 'Taurus', startMonth: 3, startDay: 20 },    // Apr 20
+    { sign: 'Gemini', startMonth: 4, startDay: 21 },    // May 21
+    { sign: 'Cancer', startMonth: 5, startDay: 21 },    // Jun 21
+    { sign: 'Leo', startMonth: 6, startDay: 23 },      // Jul 23
+    { sign: 'Virgo', startMonth: 7, startDay: 23 },     // Aug 23
+    { sign: 'Libra', startMonth: 8, startDay: 23 },     // Sep 23
+    { sign: 'Scorpio', startMonth: 9, startDay: 23 },   // Oct 23
+    { sign: 'Sagittarius', startMonth: 10, startDay: 22 } // Nov 22
+  ];
 
-    if (selectedMonth === current.month && selectedDay >= current.startDay) {
-      Logger.info(current.sign, 'is the horoscope')
-      return current;
+  let foundSign = 'Capricorn';
+  for (let i = 0; i < signData.length; i++) {
+    const current = signData[i];
+    const next = signData[(i + 1) % signData.length];
+
+    if (monthIndex === current.startMonth && selectedDay >= current.startDay) {
+      foundSign = current.sign;
+      break;
     }
-
-    if (selectedMonth === next.month && selectedDay < next.startDay) {
-      Logger.info(current.sign, 'is the horoscope')
-      return current;
+    if (monthIndex === next.startMonth && selectedDay < next.startDay) {
+      foundSign = current.sign;
+      break;
     }
   }
 
-  return {} as IHoroscope;
+  const result = horoscopeList.find(h => h.sign === foundSign);
+  return result || {} as IHoroscope;
+}
+
+export function triggerHaptic(duration: number = 50): void {
+  try {
+    vibrator.startVibration({ type: 'time', duration: duration }, { usage: 'physicalFeedback' });
+  } catch (err) {
+    Logger.error('Haptic feedback failed', err);
+  }
 }
 
 export async function getPermission(context: common.UIAbilityContext): Promise<void> {
@@ -46,4 +77,3 @@ export async function getPermission(context: common.UIAbilityContext): Promise<v
     Logger.error( TAG, `isNotificationEnabled fail, code is ${err.code}, message is ${err.message}`);
   });
 }
-
