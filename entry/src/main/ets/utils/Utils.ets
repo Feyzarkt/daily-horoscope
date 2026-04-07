@@ -13,12 +13,18 @@ const months: Array<string> = [
   'August', 'September', 'October', 'November', 'December'
 ];
 
+interface SignMapping {
+  sign: string;
+  startMonth: number;
+  startDay: number;
+}
+
 export default async function calculateHoroscope(selectedDay: number, selectedMonth: string): Promise<IHoroscope> {
   const viewModel: HoroscopeViewModel = new HoroscopeViewModel()
   const horoscopeList: IHoroscope[] = await viewModel.listHoroscopes()
   const monthIndex = months.indexOf(selectedMonth);
 
-  const signData = [
+  const signData: SignMapping[] = [
     { sign: 'Capricorn', startMonth: 11, startDay: 22 }, // Dec 22
     { sign: 'Aquarius', startMonth: 0, startDay: 20 },   // Jan 20
     { sign: 'Pisces', startMonth: 1, startDay: 19 },    // Feb 19
@@ -35,8 +41,9 @@ export default async function calculateHoroscope(selectedDay: number, selectedMo
 
   let foundSign = 'Capricorn';
   for (let i = 0; i < signData.length; i++) {
-    const current = signData[i];
-    const next = signData[(i + 1) % signData.length];
+    const current: SignMapping = signData[i];
+    const nextIndex: number = (i + 1) % signData.length;
+    const next: SignMapping = signData[nextIndex];
 
     if (monthIndex === current.startMonth && selectedDay >= current.startDay) {
       foundSign = current.sign;
@@ -48,7 +55,7 @@ export default async function calculateHoroscope(selectedDay: number, selectedMo
     }
   }
 
-  const result = horoscopeList.find(h => h.sign === foundSign);
+  const result: IHoroscope | undefined = horoscopeList.find(h => h.sign === foundSign);
   return result || {} as IHoroscope;
 }
 
