@@ -87,32 +87,10 @@ export class HoroscopeViewModel {
           'Capricorn',
           'app.media.capricorn',
           'Disciplined and responsible, Capricorns are goal-oriented and value tradition. They are strategic thinkers who plan carefully. Capricorns climb steadily toward success, rarely giving up. Their practical nature helps them remain grounded.'
-        ),
-        new Horoscope(
-          'January',
-          1,
-          'Capricorn',
-          'app.media.capricorn',
-          'Disciplined and responsible, Capricorns are goal-oriented and value tradition. They often carry a mature and serious demeanor from a young age. Capricorns are dependable and persistent, with long-term visions. They respect structure and earned achievements.'
         )
       ];
 
-      const unique = Array.from(
-        new Map(
-          allHoroscopes.map(h => [
-            h.sign,
-            new Horoscope(
-              h.month,
-              h.startDay,
-              h.sign,
-              h.src,
-              h.description.split('.')[0] + '.'
-            )
-          ])
-        ).values()
-      );
-
-      return unique;
+      return allHoroscopes;
     } catch (e) {
       return [];
     }

@@ -10,12 +10,13 @@ export struct HoroscopeComponent {
         .height(80)
         .margin({top:10})
       Text(this.horoscope.sign)
-        .fontColor(Color.Black)
+        .fontColor(Color.White) // Keep dark theme improvement
         .fontWeight(FontWeight.Bolder)
         .margin({top:10, bottom:10})
-      Text(this.horoscope.description).fontColor(Color.Black)
+      Text(this.horoscope.description)
+        .fontColor(Color.White) // Keep dark theme improvement
         .margin({left:10, right:10})
     }.backgroundImage($r('app.media.bg'))
-    .backgroundColor(Color.White)
+    .backgroundColor(Color.Black) // Keep dark theme improvement
   }
 }

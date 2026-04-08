@@ -21,6 +21,7 @@ struct HomePage {
           .margin({bottom:12})
         Text('Enable notifications to see your daily comment each morning!')
           .margin(({left:12, right:12}))
+          .fontColor(Color.White)
       }.onClick(() => {
         this.pageStack.pushPathByName(HOROSCOPE_PAGE, null);
       })
@@ -28,6 +29,7 @@ struct HomePage {
       .backgroundImage($r('app.media.stars'), ImageRepeat.X)
       .height('100%')
       .width('100%')
+      .backgroundColor(Color.Black)
     }
     .width('100%')
     .height('100%')

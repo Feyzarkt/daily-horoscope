@@ -1,7 +1,9 @@
 import calculateHoroscope from '../utils/Utils';
+import { triggerHaptic } from '../utils/Utils';
 import { IHoroscope } from '../model/Horoscope';
 import { sendDailyHoroscopeNotification } from '../utils/Notification';
 import { SWIPER_PAGE } from './SwiperPage';
+import Logger from '../utils/Logger';
 
 export const HOROSCOPE_PAGE = 'HoroscopePage';
 
@@ -59,6 +61,7 @@ export struct HoroscopePage {
             .onSelect((index: number) => {
               this.selectedMonth = this.months[index];
               this.days = this.getDaysInMonth(this.selectedMonth);
+              triggerHaptic();
 
               if (this.selectedDay > this.days.length) {
                 this.selectedDay = 1;
@@ -82,6 +85,7 @@ export struct HoroscopePage {
             .selectedOptionFontColor('#FFD73B')
             .onSelect((index: number) => {
               this.selectedDay = this.days[index];
+              triggerHaptic();
               calculateHoroscope(this.selectedDay, this.selectedMonth).then((result: IHoroscope) => {
                 this.yourHoroscope = result;
               });
@@ -93,10 +97,13 @@ export struct HoroscopePage {
         if (this.yourHoroscope.sign !== undefined) {
           Text('You are:')
             .margin({ bottom: 5 })
+            .fontColor(Color.White)
           Text(`✨ ${this.yourHoroscope.sign} ✨`)
             .fontWeight(FontWeight.Bold)
             .fontSize(16)
+            .fontColor('#FFD73B')
             .onClick(async () => {
+              triggerHaptic();
               AppStorage.setOrCreate('zodiac', this.yourHoroscope.sign);
               sendDailyHoroscopeNotification(this.yourHoroscope.sign);
               this.pageStack.pushPathByName(SWIPER_PAGE, this.yourHoroscope)
@@ -106,12 +113,17 @@ export struct HoroscopePage {
       .backgroundImage($r('app.media.stars'), ImageRepeat.X)
       .height('100%')
       .width('100%')
-      .padding(20);
+      .padding(20)
+      .backgroundColor(Color.Black);
     }
     .width('100%')
     .height('100%')
     .hideTitleBar(true)
     .hideBackButton(true)
+    .onAppear(() => {
+        calculateHoroscope(this.selectedDay, this.selectedMonth).then((result: IHoroscope) => {
+          this.yourHoroscope = result;
+        });
+    })
   }
 }
-
