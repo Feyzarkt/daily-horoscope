@@ -49,9 +49,9 @@ Daily Horoscope App is a horoscope application that saves user's horoscope and s
 
 # Improvements Made
 
-- **Design Guidelines Compliance**: Implemented dark theme, 48vp touch targets, and safe area margins for circular screens.
+- **AMOLED Optimization**: Implemented a dark theme (#000000) for better battery efficiency.
 - **Hardware Integration**: Added support for Digital Crown scrolling in `SwiperPage` and haptic feedback via the Vibrator API.
-- **Logic & Persistence**: Refactored horoscope calculation for better accuracy and used `PersistentStorage` for zodiac sign persistence.
+- **Logic & Persistence**: Refactored horoscope calculation for better accuracy using the `Horoscope` model class and used `PersistentStorage` for zodiac sign persistence.
 - **Code Quality**: Centralized haptic utility, simplified ViewModel, and improved page lifecycle handling.
 
 # Directory Structure

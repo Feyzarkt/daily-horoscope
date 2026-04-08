@@ -43,10 +43,7 @@ export struct HoroscopePage {
           .fontWeight(FontWeight.Bolder)
           .fontColor(Color.White)
           .fontSize(16)
-          .width('100%')
-          .textAlign(TextAlign.Center)
-          .padding({ left: 16, right: 16 })
-
+          .width('75%')
         Row() {
           Select(this.months.map(month => {
             return {
@@ -56,12 +53,11 @@ export struct HoroscopePage {
             .margin({ right: 4 })
             .optionWidth(100)
             .font({ size: 16 })
-            .optionFont({ size: 14 })
+            .optionFont({ size: 12 })
             .selectedOptionBgColor(Color.Gray)
             .selectedOptionFontColor('#FFD73B')
             .selectedOptionFont({ size: 16 })
             .value(this.selectedMonth)
-            .height(48) // Minimum touch target size
             .onSelect((index: number) => {
               this.selectedMonth = this.months[index];
               this.days = this.getDaysInMonth(this.selectedMonth);
@@ -82,12 +78,11 @@ export struct HoroscopePage {
             } as SelectOption;
           }))
             .value(this.selectedDay.toString())
-            .optionWidth(60)
-            .optionFont({ size: 14 })
+            .optionWidth(100)
+            .optionFont({ size: 12 })
             .font({ size: 16 })
             .selectedOptionBgColor(Color.Gray)
             .selectedOptionFontColor('#FFD73B')
-            .height(48) // Minimum touch target size
             .onSelect((index: number) => {
               this.selectedDay = this.days[index];
               triggerHaptic();
@@ -103,30 +98,22 @@ export struct HoroscopePage {
           Text('You are:')
             .margin({ bottom: 5 })
             .fontColor(Color.White)
-
-          Button() {
-            Text(`✨ ${this.yourHoroscope.sign} ✨`)
-              .fontWeight(FontWeight.Bold)
-              .fontSize(18)
-              .fontColor('#FFD73B')
-          }
-          .type(ButtonType.Capsule)
-          .backgroundColor('#1A1A1A') // Dark background for the button
-          .padding({ left: 16, right: 16, top: 8, bottom: 8 })
-          .minHeight(48) // Minimum touch target size
-          .onClick(async () => {
-            triggerHaptic();
-            AppStorage.setOrCreate('zodiac', this.yourHoroscope.sign);
-            sendDailyHoroscopeNotification(this.yourHoroscope.sign);
-            this.pageStack.pushPathByName(SWIPER_PAGE, this.yourHoroscope)
-          })
+          Text(`✨ ${this.yourHoroscope.sign} ✨`)
+            .fontWeight(FontWeight.Bold)
+            .fontSize(16)
+            .fontColor('#FFD73B')
+            .onClick(async () => {
+              triggerHaptic();
+              AppStorage.setOrCreate('zodiac', this.yourHoroscope.sign);
+              sendDailyHoroscopeNotification(this.yourHoroscope.sign);
+              this.pageStack.pushPathByName(SWIPER_PAGE, this.yourHoroscope)
+            })
         }
       }
-      .backgroundImage($r('app.media.stars'), ImageRepeat.NoRepeat) // Changed repeat
-      .backgroundImageSize(ImageSize.Cover)
+      .backgroundImage($r('app.media.stars'), ImageRepeat.X)
       .height('100%')
       .width('100%')
-      .padding({ top: 40, bottom: 40, left: 16, right: 16 }) // Safe areas for circular screens
+      .padding(20)
       .backgroundColor(Color.Black);
     }
     .width('100%')
